@@ -104,13 +104,14 @@ class Statisics:
         return response.status_code == 201
 
     @staticmethod
-    async def send_score(player: Player) -> bool:
+    async def send_score(player: Player, qotd_id: int) -> bool:
         """Send player's score to the backend."""
         client = await Question.get_client()
 
         data = {
             "player_id": player.member.id,
             "score": player.points,
+            "qotd_id": qotd_id,
         }
 
         response = await client.post(

@@ -114,8 +114,10 @@ class QuestionsOfTheDay(Quizz):
     @override
     async def _display_winner(self, players) -> None:
         player = players[0]
-        _ = asyncio.create_task(Statisics.send_score(player))
+        if self.qotd_id is None:
+            raise ValueError("QOTD ID must be set before sending score.")
+        asyncio.create_task(Statisics.send_score(player, self.qotd_id))
         msg = f"Vous avez terminé le Quizz du jour avec un score de **{
             player.points
         }** points !\n"
-        _ = await self.channel.send(msg)
+        await self.channel.send(msg)

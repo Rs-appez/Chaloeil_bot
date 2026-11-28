@@ -91,8 +91,10 @@ class Question:
             headers=Question.headers,
         )
 
+        data = req.json()
+
         if req.status_code == 201:
-            return True
+            return data["daily_message"]
         return False
 
     def get_answers(self):

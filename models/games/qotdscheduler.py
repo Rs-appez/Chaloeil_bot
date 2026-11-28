@@ -34,10 +34,8 @@ class QOTDScheduler:
         )
 
     async def __create_qotd(self):
-        is_generated = await Question.generate_questions_of_the_day()
-        if is_generated:
-            await self.bot.channel_announce.send(
-                f"<@&{EVENT_ROLE_ID}> Les questions du jour sont disponibles !"
-            )
+        daily_message = await Question.generate_questions_of_the_day()
+        if daily_message:
+            await self.bot.channel_announce.send(f"<@&{EVENT_ROLE_ID}> {daily_message}")
         else:
             print("Failed to generate questions of the day")

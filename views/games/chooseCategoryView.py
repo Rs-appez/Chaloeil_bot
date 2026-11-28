@@ -21,6 +21,7 @@ class ChooseCategoryView(View):
         self.game = game
         self.message = None
         select = Select(
+            custom_id="choose_category",
             placeholder="Choisis une catégorie",
             options=[
                 SelectOption(label=label, value=value)

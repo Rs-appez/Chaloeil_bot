@@ -66,11 +66,11 @@ class SelectPlayerView(View):
             player for player in self.game.players if player.member.id != chief.id
         ]
 
-        self.players = [SelectOption(label=str(player))
-                        for player in self.players]
+        self.players = [SelectOption(label=str(player)) for player in self.players]
         max_values = len(self.players) if len(self.players) < 4 else 4
 
         self.team_members = Select(
+            custom_id="team_members",
             placeholder="Team Members",
             min_values=1,
             max_values=max_values,
@@ -100,4 +100,3 @@ class SelectPlayerView(View):
         if str(self.chief_player) not in team:
             team.insert(0, str(self.chief_player))
         await interaction.response.send_modal(TeamModal(self, team))
-

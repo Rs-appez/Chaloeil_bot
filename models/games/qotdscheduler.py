@@ -29,7 +29,7 @@ class QOTDScheduler:
     def __add_job(self):
         self.scheduler.add_job(
             self.__create_qotd,
-            CronTrigger(hour=18, minute=0),
+            CronTrigger(hour=8, minute=0),
             id="create_qotd",
         )
 

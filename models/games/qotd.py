@@ -70,15 +70,15 @@ class QuestionsOfTheDay(Quizz):
     async def _get_question(self) -> Question | None:
         return self.questions.pop(0) if self.questions else None
 
-    @override
-    def _check_winner(self, players) -> bool:
-
-        if self.questions and len(self.questions) > 0:
-            return False
-        elif not self.ask_final_question:
-            self.ask_final_question = True
-            return False
-        return True
+    # @override
+    # def _check_winner(self, players) -> bool:
+    #
+    #     if self.questions and len(self.questions) > 0:
+    #         return False
+    #     elif not self.ask_final_question:
+    #         self.ask_final_question = True
+    #         return False
+    #     return True
 
     @override
     async def _next_question(self, players):

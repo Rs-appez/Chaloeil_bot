@@ -46,7 +46,7 @@ class QuestionsOfTheDay(Quizz):
             } points par question **Hard**\n> {
                 self.difficulty_point['HARDCORE']
             } points par question **HARDCORE**\n> 0 point par mauvaise réponse\n\n"
-            "\nUne fois fois avoir lu et compris ces règles, vous pouvez commencer le Quizz en cliquant sur le bouton ci-dessous.\n"
+            "\nAprès avoir lu et accepté ces règles, vous pouvez commencer le Quizz en cliquant sur le bouton ci-dessous.\n"
             "<:chaloeil:1386369580275994775> Bonne chance ! <:chaloeil:1386369580275994775>\n\n"
         )
         _ = await self.channel.send(statement_string, view=StartView(self))
